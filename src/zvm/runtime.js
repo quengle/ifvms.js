@@ -266,6 +266,12 @@ module.exports = {
 	// Find the address of a property, or given the previous property, the number of the next
 	find_prop: function( object, property, prev )
 	{
+		// quengle: object 0 has no properties and no family, here and below, as in frotz (curses asks)
+		if ( object === 0 )
+		{
+			return 0;
+		}
+
 		var memory = this.m,
 		version3 = this.version3,
 
@@ -338,6 +344,10 @@ module.exports = {
 	// Get the first child of an object
 	get_child: function( obj )
 	{
+		if ( obj === 0 )
+		{
+			return 0;
+		}
 		if ( this.version3 )
 		{
 			return this.m.getUint8( this.objects + 9 * obj + 6 );
@@ -350,6 +360,10 @@ module.exports = {
 
 	get_sibling: function( obj )
 	{
+		if ( obj === 0 )
+		{
+			return 0;
+		}
 		if ( this.version3 )
 		{
 			return this.m.getUint8( this.objects + 9 * obj + 5 );
@@ -362,6 +376,10 @@ module.exports = {
 
 	get_parent: function( obj )
 	{
+		if ( obj === 0 )
+		{
+			return 0;
+		}
 		if ( this.version3 )
 		{
 			return this.m.getUint8( this.objects + 9 * obj + 4 );
