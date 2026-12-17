@@ -204,7 +204,8 @@ return {
 /* buffer_mode */ 242: Opcode, // We don't support non-buffered output
 /* output_stream */ 243: opcode_builder( Stopper, function() { return 'e.pc=' + this.next + ';e.output_stream(' + this.args() + ')'; } ),
 /* input_stream */ 244: opcode_builder( Pauser, function() { return 'e.input_stream(' + this.args() + ')'; } ),
-/* sound_effect */ 245: Opcode, // We don't support sounds
+// quengle: the host plays them, if it sets one (host.js zvmSound)
+/* sound_effect */ 245: opcode_builder( Opcode, function() { return 'e.sound_effect&&e.sound_effect(' + this.args() + ')'; } ),
 /* read_char */ 246: opcode_builder( PauserStorer, function() { return 'e.read_char(' + this.storer.v + ',' + ( this.args() || '1' ) + ')'; } ),
 /* scan_table */ 247: opcode_builder( BrancherStorer, function() { return 'e.scan_table(' + this.args() + ')'; } ),
 /* not (v5/8) */ 248: not,
