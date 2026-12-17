@@ -256,6 +256,13 @@ module.exports = {
 		this.ram.setUint16( addr, value );
 	},
 
+	// quengle: infocom's stack was one block of memory, so popping an empty one read the last local. zork i release 2
+	// does, when reading the leaflet takes it (S6.3.1)
+	empty_pop: function()
+	{
+		return this.l.length ? this.l[ this.l.length - 1 ] : 0;
+	},
+
 	// Find the address of a property, or given the previous property, the number of the next
 	find_prop: function( object, property, prev )
 	{
@@ -1023,7 +1030,7 @@ module.exports = {
 			}
 			else
 			{
-				return this.s[--this.sp];
+				return this.sp > 0 ? this.s[--this.sp] : this.empty_pop();
 			}
 		}
 		else if ( --variable < 15 )

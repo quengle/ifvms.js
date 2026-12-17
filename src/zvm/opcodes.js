@@ -172,7 +172,7 @@ return {
 /* restart */ 183: opcode_builder( Stopper, function() { return 'e.restart()'; } ),
 /* ret_popped */ 184: opcode_builder( Stopper, function( a ) { return 'return ' + a; }, { post: function() { this.operands.push( stack_var ); } } ),
 185: version < 5 ?
-	/* pop (v3/4) */ opcode_builder( Opcode, function() { return 's[--e.sp]'; } ) :
+	/* pop (v3/4) */ opcode_builder( Opcode, function() { return '(e.sp>0?s[--e.sp]:e.empty_pop())'; } ) :
 	/* catch (v5/8) */ opcode_builder( Storer, function() { return 'e.frames.length+1'; } ),
 /* quit */ 186: opcode_builder( Pauser, function() { return 'e.quit=1;e.Glk.glk_exit()'; } ),
 /* new_line */ 187: opcode_builder( Opcode, function() { return 'e.print(1,13)'; } ),

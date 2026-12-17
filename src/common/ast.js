@@ -72,7 +72,7 @@ Variable = Operand.subClass({
 		if ( variable === 0 )
 		{
 			// If we've been passed a value we're setting a variable
-			return 's[--e.sp]';
+			return '(e.sp>0?s[--e.sp]:e.empty_pop())';
 		}
 		// Locals
 		if ( --variable < 15 )
