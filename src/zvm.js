@@ -173,6 +173,11 @@ api = {
 			if ( event_type === 5 )
 			{
 				this.update_screen_size()
+				// quengle: the status line at the new width now, not only before the next input
+				if ( this.version3 )
+				{
+					this.v3_status()
+				}
 			}
 
 			// glk_fileref_create_by_prompt handler
