@@ -1176,7 +1176,7 @@ module.exports = {
 		}
 		else
 		{
-			rhs = 'Score: ' + hours_score + '  Turns: ' + mins_turns;
+			rhs = 'Score: ' + hours_score + '  Moves: ' + mins_turns;
 		}
 
 		// Print a blank line in reverse
