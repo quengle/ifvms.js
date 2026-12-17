@@ -230,6 +230,8 @@ return {
 /* set_true_colour */ 1013: opcode_builder( Opcode, function() { return 'e.set_true_colour(' + this.args() + ')'; } ),
 /* sound_data */ 1014: Opcode.subClass( { brancher: 1 } ), // We don't support sounds (but disassemble the branch address)
 /* gestalt */ 1030: opcode_builder( Storer, function() { return 'e.gestalt(' + this.args() + ')'; } ),
+// quengle: arcturus' arc_image extension, drawn by the host (Web/zvm.js)
+/* draw_image */ 1128: opcode_builder( Opcode, function() { return 'e.draw_image&&e.draw_image(' + this.args() + ')'; } ),
 /* parchment */ //1031: opcode_builder( Storer, function() { return 'e.op_parchment(' + this.args() + ')'; } ),
 
 };
