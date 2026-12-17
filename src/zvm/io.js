@@ -986,6 +986,13 @@ module.exports = {
 		str;
 		io.height = lines;
 
+		// quengle: a quote box drawn while the last one still shows: of the window's rows the player has seen only the
+		// old box's, or the next input shrinks the new one away (trinity: the sundial, then its symbols)
+		if ( lines > oldheight && io.seenheight > oldheight )
+		{
+			io.seenheight = oldheight;
+		}
+
 		// Erase existing lines if we are expanding into existing rows
 		if ( this.upperwin && lines > oldheight )
 		{
