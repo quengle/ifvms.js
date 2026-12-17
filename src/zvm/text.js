@@ -128,6 +128,12 @@ module.exports = {
 			}
 		}
 
+		// quengle: versions 1 and 2 write their text with other shift codes
+		if ( this.version < 3 )
+		{
+			buffer = this.modern_zchars( buffer );
+		}
+
 		// Process the Z-chars
 		while ( i < buffer.length )
 		{
@@ -193,6 +199,72 @@ module.exports = {
 		return result;
 	},
 
+	// quengle: version 1 and 2 z-chars as version 3's (S3.2.2, S3.3, S3.5). 2 and 3 shift the alphabet for one
+	// character, 4 and 5 lock it; 1 is a newline (version 1) or the one set of abbreviations (2)
+	modern_zchars: function( zchars )
+	{
+		var result = [],
+		i = 0,
+		zchar,
+		locked = 0,
+		alphabet = 0;
+
+		while ( i < zchars.length )
+		{
+			zchar = zchars[i++];
+			if ( zchar === 1 )
+			{
+				if ( this.version === 1 )
+				{
+					result.push( 5, 7 );
+				}
+				else
+				{
+					result.push( 1, zchars[i++] );
+				}
+			}
+			else if ( zchar > 1 && zchar < 6 )
+			{
+				alphabet = ( locked + ( zchar & 1 ? 2 : 1 ) ) % 3;
+				if ( zchar > 3 )
+				{
+					locked = alphabet;
+				}
+				continue;
+			}
+			else if ( zchar === 0 )
+			{
+				result.push( 0 );
+			}
+			else if ( alphabet === 2 && zchar === 6 )
+			{
+				result.push( 5, 6, zchars[i++], zchars[i++] );
+			}
+			else if ( alphabet === 2 )
+			{
+				// version 1's third row has no newline, so it starts one earlier, and a < after the backslash
+				if ( this.version === 1 && zchar === 27 )
+				{
+					result.push( 5, 6, 1, 28 );
+				}
+				else
+				{
+					result.push( 5, this.version === 1 && zchar < 27 ? zchar + 1 : zchar );
+				}
+			}
+			else if ( alphabet === 1 )
+			{
+				result.push( 4, zchar );
+			}
+			else
+			{
+				result.push( zchar );
+			}
+			alphabet = locked;
+		}
+		return result;
+	},
+
 	// Encode ZSCII into Z-chars
 	encode: function( zscii )
 	{
@@ -202,6 +274,8 @@ module.exports = {
 		i = 0,
 		achar,
 		temp,
+		// quengle: versions 1 and 2 shift for one character with 2 and 3
+		shift = this.version < 3 ? 2 : 4,
 		result = [];
 
 		// Encode the Z-chars
@@ -220,11 +294,12 @@ module.exports = {
 			}
 			else if ( ( temp = alphabets[1].indexOf( achar ) ) >= 0 )
 			{
-				zchars.push( 4, temp + 6 );
+				zchars.push( shift, temp + 6 );
 			}
 			else if ( ( temp = alphabets[2].indexOf( achar ) ) >= 0 )
 			{
-				zchars.push( 5, temp + 6 );
+				// version 1's row starts one earlier (modern_zchars)
+				zchars.push( shift + 1, temp + 6 - ( this.version === 1 && temp > 1 && temp < 22 ? 1 : 0 ) );
 			}
 			// Pad character
 			else if ( achar === undefined )
@@ -234,7 +309,7 @@ module.exports = {
 			// 10-bit ZSCII
 			else
 			{
-				zchars.push( 5, 6, achar >> 5, achar & 0x1F )
+				zchars.push( shift + 1, 6, achar >> 5, achar & 0x1F )
 			}
 		}
 		zchars.length = word_len;

@@ -1,6 +1,6 @@
 /*
 
-ZVM - the ifvms.js Z-Machine (versions 3-5, 8)
+ZVM - the ifvms.js Z-Machine (versions 1-5, 8)
 ==============================================
 
 Copyright (c) 2017 The ifvms.js team
@@ -69,7 +69,7 @@ api = {
 			{
 				throw new Error( 'This is not a Z-Code file' );
 			}
-			if ( [ 3, 4, 5, 8 ].indexOf( data.version ) < 0 )
+			if ( [ 1, 2, 3, 4, 5, 8 ].indexOf( data.version ) < 0 )
 			{
 				throw new Error( 'Unsupported Z-Machine version: ' + data.version );
 			}

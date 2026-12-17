@@ -585,7 +585,8 @@ module.exports = {
 	{
 		var ram = this.ram,
 		version = ram.getUint8( 0x00 ),
-		version3 = version === 3,
+		// 1 and 2 are 3 but for their text (text.js)
+		version3 = version < 4,
 		addr_multipler = version3 ? 2 : ( version === 8 ? 8 : 4 ),
 		flags2 = ram.getUint8( 0x11 ),
 		property_defaults = ram.getUint16( 0x0A ),
