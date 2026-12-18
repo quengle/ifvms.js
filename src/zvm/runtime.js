@@ -125,6 +125,12 @@ module.exports = {
 
 	clear_attr: function( object, attribute )
 	{
+		// quengle: object 0 isn't one (frotz warns and does nothing; strictz asks)
+		if ( object === 0 )
+		{
+			this.log( '[clear_attr called with object 0]' );
+			return;
+		}
 		var addr = this.objects + ( this.version3 ? 9 : 14 ) * object + ( attribute / 8 ) | 0;
 		this.ram.setUint8( addr, this.m.getUint8( addr ) & ~( 0x80 >> attribute % 8 ) );
 	},
@@ -479,6 +485,12 @@ module.exports = {
 
 	insert_obj: function( obj, dest )
 	{
+		// object 0's entry would be written before the object table: the tree broke, and remove_obj looped
+		if ( obj === 0 || dest === 0 )
+		{
+			this.log( obj === 0 ? '[insert_obj: attempt to move object 0]' : '[insert_obj: attempt to move into object 0]' );
+			return;
+		}
 		// First remove the obj from wherever it was
 		this.remove_obj( obj );
 		// Now add it to the destination
@@ -574,6 +586,11 @@ module.exports = {
 		younger_sibling,
 		temp_younger;
 
+		if ( obj === 0 )
+		{
+			this.log( '[remove_obj called with object 0]' );
+			return;
+		}
 		// No parent, do nothing
 		if ( parent === 0 )
 		{
@@ -598,6 +615,11 @@ module.exports = {
 				if ( temp_younger === obj )
 				{
 					break;
+				}
+				// not among its parent's children (a broken tree): left as it is, not searched for forever
+				if ( temp_younger === 0 )
+				{
+					return;
 				}
 				older_sibling = temp_younger;
 			}
@@ -984,6 +1006,11 @@ module.exports = {
 
 	set_attr: function( object, attribute )
 	{
+		if ( object === 0 )
+		{
+			this.log( '[set_attr called with object 0]' );
+			return;
+		}
 		var addr = this.objects + ( this.version3 ? 9 : 14 ) * object + ( attribute / 8 ) | 0;
 		this.ram.setUint8( addr, this.m.getUint8( addr ) | 0x80 >> attribute % 8 );
 	},
@@ -1032,6 +1059,11 @@ module.exports = {
 
 	test_attr: function( object, attribute )
 	{
+		if ( object === 0 )
+		{
+			this.log( '[test_attr called with object 0]' );
+			return 0;
+		}
 		return ( this.m.getUint8( this.objects + ( this.version3 ? 9 : 14 ) * object + ( attribute / 8 ) | 0 ) << attribute % 8 ) & 0x80;
 	},
 

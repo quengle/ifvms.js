@@ -17,5 +17,7 @@ Our changes (`git log 6ac63e6..quengle`):
 - versions 1 and 2 (the first releases of Zork I and II).
 - an empty stack popped gives the last local (Zork I release 2's leaflet).
 - object 0 has no parent, sibling, child or properties (Curses asks).
+- object 0 can't be moved, moved into, removed or given attributes (a warning, nothing done, as Frotz); a sibling
+  chain without the object ends the search instead of looping (strictz hung the game).
 
 To take a newer upstream: merge its master into `quengle`, build, and run the z-code walkthroughs (Scripts/walkthrough.py in Quengle's repo).
