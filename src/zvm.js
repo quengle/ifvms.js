@@ -114,6 +114,11 @@ api = {
 					catch (ex)
 					{
 						this.log('Autorestore failed, deleting it: ' + ex)
+						// quengle: the page reports it (the game starts over without a word)
+						if ( this.options.autorestore_failed )
+						{
+							this.options.autorestore_failed( String( ex && ex.stack || ex ) )
+						}
 						Dialog.autosave_write( signature, null )
 					}
 				}
